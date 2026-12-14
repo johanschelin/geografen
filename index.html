@@ -248,6 +248,22 @@
   .twin img{height:72px;width:auto;border:1px solid var(--line);border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
   .twin figure.me img{outline:3px solid var(--good);outline-offset:3px}
   .twin p{flex-basis:100%;margin:2px 0 0;font-size:14px;color:var(--ink);font-weight:500}
+  .medtab{max-width:520px;margin:14px auto 8px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--field)}
+  .medtab .mh,.medtab .mr{display:grid;grid-template-columns:1fr 60px 60px 60px;align-items:center;text-align:center;padding:7px 12px}
+  .medtab .mh{background:color-mix(in srgb,var(--gold) 18%,var(--field));font-weight:600;font-size:14px}
+  .medtab .mh span:first-child,.medtab .mr span:first-child{text-align:left;display:flex;align-items:center;gap:8px}
+  .medtab .mr{border-top:1px solid var(--line);font-size:17px;font-weight:600}
+  .medtab .mr i{font-style:normal;color:var(--muted);width:20px;font-size:14px}
+  .medtab .mr .av{width:28px;height:28px;font-size:16px}
+  .medtab .mr.me{background:color-mix(in srgb,var(--accent) 10%,var(--field))}
+  .most{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 6px}
+  .mcol{border:1px solid var(--line);border-radius:14px;background:var(--field);padding:8px 10px;text-align:left}
+  .mcol .mt{font-weight:600;font-size:14px;margin-bottom:4px;text-align:center}
+  .mi{display:flex;align-items:center;gap:6px;font-size:14px;padding:3px 0}
+  .mi .av{width:24px;height:24px;font-size:14px}
+  .mi .pos{color:var(--muted);width:16px}
+  .mi .cnt{margin-left:auto;color:var(--muted)}
+  .mi.me b{color:var(--accent)}
   .tbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin:-12px 0 18px}
   .tbar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:99px;background:var(--tc,#2ec27e);transition:background-color .3s}
   .tbar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--ink)}
@@ -414,13 +430,13 @@ tv:"Funafuti|Funafuti", vu:"Port Vila|Port Vila", ws:"Apia|Apia",
 
 // ---------- Texter ----------
 const T = {
-  sv:{title:"Geografen",factsOn:"Fakta på",factsOff:"Fakta av",coll:"🏅 Samling",collTitle:"Min samling",collSub:"Länder du klarat utan hjälp",ofAll:"av {n} länder",allModes:"Alla spelsätt",badgesT:"Märken",newBadge:"🏅 Nytt märke: {b}!",solo:"Spela själv",twoP:"Två spelare",opp:"Spelar mot:",timeFor:"Tid för {n}:",tLong:"🐢 Lång (10 s)",tNorm:"Normal (6,5 s)",tShort:"🐇 Kort (4 s)",needTwo:"Lägg till en spelare till för att spela två.",addP:"Lägg till spelare",turnOf:"{n}s tur!",turnOfS:"{n}s tur!",wins:"🏆 {n} vinner!",draw:"🤝 Oavgjort!",duelInfo:"Ni turas om – varannan fråga var.",practiceBtn:"Öva på det du missat ({n} st)",practiceNone:"Inget att öva på i det här spelsättet – bra jobbat!",practiceTitle:"🎯 Öva på dina missar",practiceLeft:"Kvar att öva på: {n}",practiceDone:"Alla missar avklarade! 🎉",practice:"Öva",fCap:"🏛️ Huvudstad: {x}",fLang:"🗣️ Språk: {x}",fCur:"💰 Valuta: {x}",fBig:"📏 {x} gånger så stort som Sverige",fSame:"📏 Ungefär lika stort som Sverige",fSmall:"📏 Sverige är {x} gånger större",fNb:"🧭 {x} grannländer",fNb1:"🧭 1 grannland",fIsland:"🏝️ Inga grannländer på land",fNoSea:"⛰️ Har ingen kust",fNext:"Enter = nästa",timeTip:"Fartbonus: svara snabbt för extra poäng",noBonus:"Tiden är snart slut!",timeUp:"⏰ Tiden är slut! Svaret var {x}.",notThat:"Nej, det där är inte {l}! ",hintNow:"Här är en ledtråd.",flagNow:"Här är flaggan.",capOfOther:"Nej, {c} är huvudstad i {l}! ",almost:"Nästan! Kolla stavningen. ",perfect:"✨ Perfekt! ",firstTry:"👍 Första försöket! ",inRow:"i rad",goBack:"← Tillbaka",editProfile:"Redigera profil",pName:"Namn",pickPic:"Välj en bild",pickCol:"Välj en färg",upload:"🖼️ Välj en bild",imgLoading:"Öppnar bilden…",imgErr:"Bilden gick inte att öppna. Prova en annan bild, till exempel JPG eller PNG.",camera:"📸 Ta kort",snap:"📸 Ta kort!",cancel:"Avbryt",camErr:"Kameran gick inte att starta. Tillåt kameran i webbläsaren, eller välj en bild i stället.",removePhoto:"Ta bort foto",saveP:"Spara",editTip:"Ändra profil",who:"Vem spelar?",whoSub:"Klicka på ditt namn – eller skriv det – för att logga in. Ny här? Skriv ett nytt namn. Inget lösenord behövs!",newPlayer:"Skriv ditt namn…",add:"Starta",existsQ:"Det finns redan en profil som heter {n}. Är det du?",yesMe:"Ja, det är jag – logga in",noOther:"Nej, jag är någon annan",pickOther:"Då behöver du ett annat namn – det får inte vara likadant som någon annans. Hur låter {s}? Ändra gärna.",renameTaken:"Någon annan heter redan {n}. Välj ett annat namn.",nameTaken:"Det namnet finns redan.",nameEmpty:"Skriv ett namn först.",sureDel:"Ta bort?",board:"🏆 Topplista",boardSub:"Vem är bäst på varje nivå?",level:"Nivå",ranking:"Placering",firsts:"förstaplatser",first1:"förstaplats",nobody:"Ingen har spelat än",back:"Tillbaka",leads:"leder",sub:"Hur många länder känner du igen? Välj spelsätt och världsdel!",typeDesc:"Se flaggan – skriv landet",mapDesc:"Se flaggan – klicka på kartan",nameDesc:"Se landet – skriv namnet",bestBadge:"👑 Ditt bästa",easy:"Lätt",hard:"Svår",speed:"snabbhet",typeMode:"✏️ Skriv landet",mapMode:"🗺️ Hitta på kartan",nameMode:"📍 Namnge landet",capitalMode:"🏛️ Huvudstäder",capDesc:"Se landet – skriv huvudstaden",capPlaceholder:"Skriv huvudstaden…",capOf:"Huvudstad i",countries:"länder",flagHint:"Inte riktigt – här är flaggan!",nameHelp:"Vilket land är markerat? · Scrolla för att zooma, dra för att flytta",country:"Land",thatIs:"Det där är ",here:"Här ligger ",further:"Landet ligger längre ",north:"norrut",south:"söderut",east:"österut",west:"västerut",and:" och ",mapHelp:"Klicka på landet · Scrolla för att zooma, dra för att flytta",flags:"flaggor",best:"Rekord",none:"Inget rekord än",
+  sv:{title:"Geografen",medalTable:"Medaljligan – alla nivåer och spelsätt",mostOf:"Flest {m}",secsLeft:"⏳ {s} s kvar",tryAgain:"Försök igen – det räknas inte som fel.",practiceRound:"Öva på de {n} länder du missade",practice1:"Öva på landet du missade",playLevel:"Spela {l} igen",factsOn:"Fakta på",factsOff:"Fakta av",coll:"🏅 Samling",collTitle:"Min samling",collSub:"Länder du klarat utan hjälp",ofAll:"av {n} länder",allModes:"Alla spelsätt",badgesT:"Märken",newBadge:"🏅 Nytt märke: {b}!",solo:"Spela själv",twoP:"Två spelare",opp:"Spelar mot:",timeFor:"Tid för {n}:",tLong:"🐢 Lång (20 s)",tNorm:"Normal (15 s)",tShort:"🐇 Kort (10 s)",needTwo:"Lägg till en spelare till för att spela två.",addP:"Lägg till spelare",turnOf:"{n}s tur!",turnOfS:"{n}s tur!",wins:"🏆 {n} vinner!",draw:"🤝 Oavgjort!",duelInfo:"Ni turas om – varannan fråga var.",practiceBtn:"Öva på det du missat ({n} st)",practiceNone:"Inget att öva på i det här spelsättet – bra jobbat!",practiceTitle:"🎯 Öva på dina missar",practiceLeft:"Kvar att öva på: {n}",practiceDone:"Alla missar avklarade! 🎉",practice:"Öva",fCap:"🏛️ Huvudstad: {x}",fLang:"🗣️ Språk: {x}",fCur:"💰 Valuta: {x}",fBig:"📏 {x} gånger så stort som Sverige",fSame:"📏 Ungefär lika stort som Sverige",fSmall:"📏 Sverige är {x} gånger större",fNb:"🧭 {x} grannländer",fNb1:"🧭 1 grannland",fIsland:"🏝️ Inga grannländer på land",fNoSea:"⛰️ Har ingen kust",fNext:"Enter = nästa",timeTip:"Fartbonus: svara snabbt för extra poäng",noBonus:"Tiden är snart slut!",timeUp:"⏰ Tiden är slut! Svaret var {x}.",notThat:"Nej, det där är inte {l}! ",hintNow:"Här är en ledtråd.",flagNow:"Här är flaggan.",capOfOther:"Nej, {c} är huvudstad i {l}! ",almost:"Nästan! Kolla stavningen. ",perfect:"✨ Perfekt! ",firstTry:"👍 Första försöket! ",inRow:"i rad",goBack:"← Tillbaka",editProfile:"Redigera profil",pName:"Namn",pickPic:"Välj en bild",pickCol:"Välj en färg",upload:"🖼️ Välj en bild",imgLoading:"Öppnar bilden…",imgErr:"Bilden gick inte att öppna. Prova en annan bild, till exempel JPG eller PNG.",camera:"📸 Ta kort",snap:"📸 Ta kort!",cancel:"Avbryt",camErr:"Kameran gick inte att starta. Tillåt kameran i webbläsaren, eller välj en bild i stället.",removePhoto:"Ta bort foto",saveP:"Spara",editTip:"Ändra profil",who:"Vem spelar?",whoSub:"Klicka på ditt namn – eller skriv det – för att logga in. Ny här? Skriv ett nytt namn. Inget lösenord behövs!",newPlayer:"Skriv ditt namn…",add:"Starta",existsQ:"Det finns redan en profil som heter {n}. Är det du?",yesMe:"Ja, det är jag – logga in",noOther:"Nej, jag är någon annan",pickOther:"Då behöver du ett annat namn – det får inte vara likadant som någon annans. Hur låter {s}? Ändra gärna.",renameTaken:"Någon annan heter redan {n}. Välj ett annat namn.",nameTaken:"Det namnet finns redan.",nameEmpty:"Skriv ett namn först.",sureDel:"Ta bort?",board:"🏆 Topplista",boardSub:"Vem är bäst på varje nivå?",level:"Nivå",ranking:"Placering",firsts:"förstaplatser",first1:"förstaplats",nobody:"Ingen har spelat än",back:"Tillbaka",leads:"leder",sub:"Hur många länder känner du igen? Välj spelsätt och världsdel!",typeDesc:"Se flaggan – skriv landet",mapDesc:"Se flaggan – klicka på kartan",nameDesc:"Se landet – skriv namnet",bestBadge:"👑 Ditt bästa",easy:"Lätt",hard:"Svår",speed:"snabbhet",typeMode:"✏️ Skriv landet",mapMode:"🗺️ Hitta på kartan",nameMode:"📍 Namnge landet",capitalMode:"🏛️ Huvudstäder",capDesc:"Se landet – skriv huvudstaden",capPlaceholder:"Skriv huvudstaden…",capOf:"Huvudstad i",countries:"länder",flagHint:"Inte riktigt – här är flaggan!",nameHelp:"Vilket land är markerat? · Scrolla för att zooma, dra för att flytta",country:"Land",thatIs:"Det där är ",here:"Här ligger ",further:"Landet ligger längre ",north:"norrut",south:"söderut",east:"österut",west:"västerut",and:" och ",mapHelp:"Klicka på landet · Scrolla för att zooma, dra för att flytta",flags:"flaggor",best:"Rekord",none:"Inget rekord än",
       flag:"Flagga",time:"Tid",points:"Poäng",answer:"Svara",placeholder:"Skriv landets namn…",quit:"Avsluta",
       enterHint:"Tryck Enter för att svara",right:"Rätt! ",wrong:"Inte riktigt – här är en ledtråd!",
       reveal:"Svaret var ",done:"Klart!",noHelp:"utan hjälp",playAgain:"Spela igen",menu:"Meny",
       newRecord:"Nytt rekord! 🎉",keys:"Snabba svar ger extra poäng ⚡ · Piltangenter + Enter",escMenu:"Esc = meny",
       loadErr:"Flaggan kunde inte laddas – kolla internetanslutningen."},
-  en:{title:"The Geographer",factsOn:"Facts on",factsOff:"Facts off",coll:"🏅 Collection",collTitle:"My collection",collSub:"Countries you got right without help",ofAll:"of {n} countries",allModes:"All modes",badgesT:"Badges",newBadge:"🏅 New badge: {b}!",solo:"Play alone",twoP:"Two players",opp:"Playing against:",timeFor:"Time for {n}:",tLong:"🐢 Long (10 s)",tNorm:"Normal (6.5 s)",tShort:"🐇 Short (4 s)",needTwo:"Add one more player to play two.",addP:"Add player",turnOf:"{n}\u2019s turn!",turnOfS:"{n}\u2019 turn!",wins:"🏆 {n} wins!",draw:"🤝 It is a draw!",duelInfo:"You take turns – every other question each.",practiceBtn:"Practise what you missed ({n})",practiceNone:"Nothing to practise in this mode – well done!",practiceTitle:"🎯 Practise your misses",practiceLeft:"Left to practise: {n}",practiceDone:"All misses cleared! 🎉",practice:"Practice",fCap:"🏛️ Capital: {x}",fLang:"🗣️ Language: {x}",fCur:"💰 Currency: {x}",fBig:"📏 {x} times as big as Sweden",fSame:"📏 About as big as Sweden",fSmall:"📏 Sweden is {x} times bigger",fNb:"🧭 {x} neighbouring countries",fNb1:"🧭 1 neighbouring country",fIsland:"🏝️ No land neighbours",fNoSea:"⛰️ No coastline",fNext:"Enter = next",timeTip:"Speed bonus: answer fast for extra points",noBonus:"Time is almost up!",timeUp:"⏰ Time is up! The answer was {x}.",notThat:"No, that is not {l}! ",hintNow:"Here is a hint.",flagNow:"Here is the flag.",capOfOther:"No, {c} is the capital of {l}! ",almost:"Almost! Check the spelling. ",perfect:"✨ Perfect! ",firstTry:"👍 First try! ",inRow:"in a row",goBack:"← Back",editProfile:"Edit profile",pName:"Name",pickPic:"Pick a picture",pickCol:"Pick a colour",upload:"🖼️ Choose a picture",imgLoading:"Opening the picture…",imgErr:"The picture could not be opened. Try another one, for example JPG or PNG.",camera:"📸 Take a photo",snap:"📸 Snap!",cancel:"Cancel",camErr:"The camera could not start. Allow the camera in the browser, or choose a picture instead.",removePhoto:"Remove photo",saveP:"Save",editTip:"Edit profile",who:"Who is playing?",whoSub:"Click your name – or type it – to log in. New here? Type a new name. No password needed!",newPlayer:"Type your name…",add:"Start",existsQ:"There is already a profile called {n}. Is that you?",yesMe:"Yes, it is me – log in",noOther:"No, I am someone else",pickOther:"Then you need another name – it cannot be the same as someone else's. How about {s}? Feel free to change it.",renameTaken:"Someone else is already called {n}. Pick another name.",nameTaken:"That name already exists.",nameEmpty:"Type a name first.",sureDel:"Delete?",board:"🏆 Leaderboard",boardSub:"Who is best at each level?",level:"Level",ranking:"Ranking",firsts:"first places",first1:"first place",nobody:"Nobody has played yet",back:"Back",leads:"leads",sub:"How many countries can you recognize? Pick a mode and a region!",typeDesc:"See the flag – type the country",mapDesc:"See the flag – click the map",nameDesc:"See the country – type the name",bestBadge:"👑 Your best",easy:"Easy",hard:"Hard",speed:"speed",typeMode:"✏️ Type the country",mapMode:"🗺️ Find it on the map",nameMode:"📍 Name the country",capitalMode:"🏛️ Capitals",capDesc:"See the country – type the capital",capPlaceholder:"Type the capital…",capOf:"Capital of",countries:"countries",flagHint:"Not quite – here's the flag!",nameHelp:"Which country is highlighted? · Scroll to zoom, drag to move",country:"Country",thatIs:"That is ",here:"Here is ",further:"The country is further ",north:"north",south:"south",east:"east",west:"west",and:" and ",mapHelp:"Click the country · Scroll to zoom, drag to move",flags:"flags",best:"Record",none:"No record yet",
+  en:{title:"The Geographer",medalTable:"Medal table – all levels and modes",mostOf:"Most {m}",secsLeft:"⏳ {s} s left",tryAgain:"Try again – it does not count as a miss.",practiceRound:"Practise the {n} countries you missed",practice1:"Practise the country you missed",playLevel:"Play {l} again",factsOn:"Facts on",factsOff:"Facts off",coll:"🏅 Collection",collTitle:"My collection",collSub:"Countries you got right without help",ofAll:"of {n} countries",allModes:"All modes",badgesT:"Badges",newBadge:"🏅 New badge: {b}!",solo:"Play alone",twoP:"Two players",opp:"Playing against:",timeFor:"Time for {n}:",tLong:"🐢 Long (20 s)",tNorm:"Normal (15 s)",tShort:"🐇 Short (10 s)",needTwo:"Add one more player to play two.",addP:"Add player",turnOf:"{n}\u2019s turn!",turnOfS:"{n}\u2019 turn!",wins:"🏆 {n} wins!",draw:"🤝 It is a draw!",duelInfo:"You take turns – every other question each.",practiceBtn:"Practise what you missed ({n})",practiceNone:"Nothing to practise in this mode – well done!",practiceTitle:"🎯 Practise your misses",practiceLeft:"Left to practise: {n}",practiceDone:"All misses cleared! 🎉",practice:"Practice",fCap:"🏛️ Capital: {x}",fLang:"🗣️ Language: {x}",fCur:"💰 Currency: {x}",fBig:"📏 {x} times as big as Sweden",fSame:"📏 About as big as Sweden",fSmall:"📏 Sweden is {x} times bigger",fNb:"🧭 {x} neighbouring countries",fNb1:"🧭 1 neighbouring country",fIsland:"🏝️ No land neighbours",fNoSea:"⛰️ No coastline",fNext:"Enter = next",timeTip:"Speed bonus: answer fast for extra points",noBonus:"Time is almost up!",timeUp:"⏰ Time is up! The answer was {x}.",notThat:"No, that is not {l}! ",hintNow:"Here is a hint.",flagNow:"Here is the flag.",capOfOther:"No, {c} is the capital of {l}! ",almost:"Almost! Check the spelling. ",perfect:"✨ Perfect! ",firstTry:"👍 First try! ",inRow:"in a row",goBack:"← Back",editProfile:"Edit profile",pName:"Name",pickPic:"Pick a picture",pickCol:"Pick a colour",upload:"🖼️ Choose a picture",imgLoading:"Opening the picture…",imgErr:"The picture could not be opened. Try another one, for example JPG or PNG.",camera:"📸 Take a photo",snap:"📸 Snap!",cancel:"Cancel",camErr:"The camera could not start. Allow the camera in the browser, or choose a picture instead.",removePhoto:"Remove photo",saveP:"Save",editTip:"Edit profile",who:"Who is playing?",whoSub:"Click your name – or type it – to log in. New here? Type a new name. No password needed!",newPlayer:"Type your name…",add:"Start",existsQ:"There is already a profile called {n}. Is that you?",yesMe:"Yes, it is me – log in",noOther:"No, I am someone else",pickOther:"Then you need another name – it cannot be the same as someone else's. How about {s}? Feel free to change it.",renameTaken:"Someone else is already called {n}. Pick another name.",nameTaken:"That name already exists.",nameEmpty:"Type a name first.",sureDel:"Delete?",board:"🏆 Leaderboard",boardSub:"Who is best at each level?",level:"Level",ranking:"Ranking",firsts:"first places",first1:"first place",nobody:"Nobody has played yet",back:"Back",leads:"leads",sub:"How many countries can you recognize? Pick a mode and a region!",typeDesc:"See the flag – type the country",mapDesc:"See the flag – click the map",nameDesc:"See the country – type the name",bestBadge:"👑 Your best",easy:"Easy",hard:"Hard",speed:"speed",typeMode:"✏️ Type the country",mapMode:"🗺️ Find it on the map",nameMode:"📍 Name the country",capitalMode:"🏛️ Capitals",capDesc:"See the country – type the capital",capPlaceholder:"Type the capital…",capOf:"Capital of",countries:"countries",flagHint:"Not quite – here's the flag!",nameHelp:"Which country is highlighted? · Scroll to zoom, drag to move",country:"Country",thatIs:"That is ",here:"Here is ",further:"The country is further ",north:"north",south:"south",east:"east",west:"west",and:" and ",mapHelp:"Click the country · Scroll to zoom, drag to move",flags:"flags",best:"Record",none:"No record yet",
       flag:"Flag",time:"Time",points:"Points",answer:"Answer",placeholder:"Type the country name…",quit:"Quit",
       enterHint:"Press Enter to answer",right:"Correct! ",wrong:"Not quite – here's a hint!",
       reveal:"The answer was ",done:"Done!",noHelp:"without help",playAgain:"Play again",menu:"Menu",
@@ -505,6 +521,7 @@ function recordCleared(code){
 }
 function recordMissed(code){
   if(G.missedNow===G.idx) return; G.missedNow=G.idx;     // bara en gång per fråga
+  G.roundMissed=G.roundMissed||[]; if(!G.roundMissed.includes(code)) G.roundMissed.push(code);
   const who=curWho(), p=getProg(who), m=G.mode;
   p.ms[m]=p.ms[m]||[]; if(!p.ms[m].includes(code)) p.ms[m].push(code);
   setProg(who,p);
@@ -527,13 +544,13 @@ function ranking(L, m=mode){
     .map(x=>({...x, p:pctOf(x.r.score,L.codes.length)}))
     .sort((a,b)=> b.p-a.p || a.r.time-b.r.time);
 }
-// Tid per fråga. Normalt 6,5 s: +10 i fartbonus de första 1,5 s, sedan 2 poäng mindre per sekund.
-// När tiden är slut går spelet automatiskt vidare. I tvåspelarläget kan en spelare få längre eller kortare tid.
-const ROUND_TIME=6.5;
-function bonusTime(){ return (G && G.duel) ? G.duel.times[G.idx%2] : ROUND_TIME; }
+const ROUND_TIME=15;          // sekunder per fråga innan nästa flagga kommer automatiskt
+const DUEL_TIMES=[20,15,10];  // lång, normal, kort i tvåspelarläget
+function bonusTime(){ if(G && G.duel){ const v=G.duel.times[G.idx%2]; return DUEL_TIMES.includes(v)?v:ROUND_TIME; } return ROUND_TIME; }
+// Fartbonus: +10 de första 1,5 s, sedan mindre och mindre tills den är borta efter 6,5 s (skalas med tiden i tvåspelarläget)
 function speedBonus(secs){
-  const T=bonusTime(), full=1.5*T/ROUND_TIME;
-  return secs<=full ? 10 : Math.max(0, Math.round(10 - 10*(secs-full)/(T-full)));
+  const k=bonusTime()/ROUND_TIME, full=1.5*k, end=6.5*k;
+  return secs<=full ? 10 : Math.max(0, Math.round(10 - 10*(secs-full)/(end-full)));
 }
 function fmtTime(ms){ const s=Math.floor(ms/1000); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
 function flagUrl(c){ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(FLAGS[c]); }
@@ -666,7 +683,7 @@ function wrongKind(code, typed, table=ACCEPT){
   return {kind:"bad"};
 }
 function wrongFeedback(w, cap){
-  if(G){ G.streak=0; recordMissed(G.queue[G.idx]); }
+  if(G && w.kind!=="near"){ G.streak=0; recordMissed(G.queue[G.idx]); }   // stavfel räknas inte som miss
   const t=T[lang];
   if(w.kind==="other"){ sfx("wrongCountry");
     if(G && TWINS[G.queue[G.idx]]===w.other) showTwin(G.queue[G.idx]);
@@ -729,7 +746,6 @@ function showMenu(){
       <button data-duel="1" class="${duelCfg().on?"on":""}">👥 ${t.twoP}</button>
     </div>
     ${duelCfg().on ? duelPanel() : ""}
-    ${duelCfg().on ? "" : (()=>{ const n=practiceLevel().codes.length; return n ? `<button class="practice" id="practice">🎯 ${t.practiceBtn.replace("{n}",n)}</button>` : `<div class="practice none">🎉 ${t.practiceNone}</div>`; })()}
     <div class="grid">
       ${CONTINENTS.map((c,row)=>{
         const cls = c.id==="world" ? " world" : "", [em,col]=CSTYLE[c.id];
@@ -846,8 +862,9 @@ function submit(){
     hint.classList.remove("pop"); void hint.offsetWidth; hint.classList.add("pop");
     celebrate(G.hints===0, bestDist(code, norm(typed), cap?ACCEPT_CAP:ACCEPT)===0); next();
   } else {
-    const fb=wrongFeedback(wrongKind(code,typed,cap?ACCEPT_CAP:ACCEPT), cap);
+    const w=wrongKind(code,typed,cap?ACCEPT_CAP:ACCEPT), fb=wrongFeedback(w, cap);
     inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+    if(w.kind==="near"){ msg.textContent=fb+t.tryAgain; msg.className="msg bad"; inp.select(); return; }   // stavfel: försök igen utan avdrag
     if(G.hints >= 2 || G.hints >= letters(name)){   // tredje felet: visa hela namnet
       // hela namnet visades redan – visa svaret och gå vidare
       hint.textContent=name; hint.classList.remove("pop"); void hint.offsetWidth; hint.classList.add("pop");
@@ -884,7 +901,8 @@ function finish(){
   const old=prac?null:getRecord(id);
   const isRec = !prac && (!old || G.score>old.score || (G.score===old.score && time<old.time));
   if(isRec) save(recKey(id), JSON.stringify({score:G.score,time}));
-  const left=prac ? practiceLevel().codes.length : 0;
+  const missed=(G.roundMissed||[]).slice(), left=missed.length;
+  const base=prac ? G.level.from : G.level;     // nivån man övar från
   const pct=pctOf(G.score,G.queue.length), stars=starsOf(pct);
   app.innerHTML = `
     ${themeButton()}
@@ -900,8 +918,9 @@ function finish(){
       <div class="stat"><div>${fmtTime(time)}</div><div>${t.time}</div></div>
       <div class="stat"><div>${G.clean} / ${G.queue.length}</div><div>${t.noHelp}</div></div>
     </div>
+    ${left ? `<button class="practice" id="prac" style="margin:0 0 14px">🎯 ${left===1? t.practice1 : t.practiceRound.replace("{n}",left)}<br><small style="font-weight:400;color:var(--muted)">${missed.map(c=>esc(displayName(c,lang))).join(", ")}</small></button>` : ""}
     <div style="display:flex;gap:12px;justify-content:center">
-      <button class="btn" id="again">${t.playAgain} (Enter)</button>
+      <button class="btn ${left?"ghost":""}" id="again">${prac && base ? t.playLevel.replace("{l}",levelName(base)) : t.playAgain}${left?"":" (Enter)"}</button>
       <button class="btn ghost" id="menu">${t.menu} (Esc)</button>
     </div>`;
   if(isRec) sfx("record");
@@ -911,10 +930,12 @@ function finish(){
   if(isRec || stars>=2 || tookLead || (prac && !left)) setTimeout(confetti,300);
   wireTheme();
   const lvlIndex=LEVELS.indexOf(G.level);
-  if(prac && !left) document.getElementById("again").style.display="none";
-  document.getElementById("again").onclick=()=> prac ? startGame(-1, practiceLevel()) : startGame(lvlIndex);
+  const pr=document.getElementById("prac");
+  if(pr) pr.onclick=()=>startGame(-1, {id:"practice", cont:{id:base?base.cont.id:"world",sv:"Öva",en:"Practice"}, diff:"practice", codes:missed, from:base});
+  if(prac && !base) document.getElementById("again").style.display="none";
+  document.getElementById("again").onclick=()=> startGame(LEVELS.indexOf(base));
   document.getElementById("menu").onclick=showMenu;
-  document.getElementById("again").focus();
+  (pr || document.getElementById("again")).focus();
 }
 
 // ---------- Kartläge ----------
@@ -1080,8 +1101,9 @@ function nameSubmit(){
     document.getElementById("bonus").textContent = speed>0 ? `${base} + ${speed} ${t.speed} ⚡ (${secs.toFixed(1)} s)` : `${base} (${secs.toFixed(1)} s)`;
     celebrate(G.misses===0, bestDist(code, norm(typed))===0); next();
   } else {
-    const fb=wrongFeedback(wrongKind(code,typed), false);
+    const w=wrongKind(code,typed), fb=wrongFeedback(w, false);
     inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+    if(w.kind==="near"){ msg.textContent=fb+t.tryAgain; msg.className="msg bad"; inp.select(); return; }   // stavfel: försök igen utan avdrag
     G.misses++;
     msg.className="msg bad";
     if(G.misses===1){
@@ -1309,8 +1331,8 @@ function duelPanel(){
   const t=T[lang], others=getPlayers().filter(p=>p.name!==player), c=duelCfg();
   if(!others.length) return `<div class="duelp" style="text-align:center">${t.needTwo} <button class="btn ghost" id="duelAdd" style="margin-left:8px">${t.addP}</button></div>`;
   const opp=duelOpp();
-  const timeRow=n=>`<div class="row"><span class="lbl">${esc(t.timeFor.replace("{n}",n))}</span>${[[10,t.tLong],[6.5,t.tNorm],[4,t.tShort]].map(([v,l])=>
-    `<button class="chip t ${(c.times[n]||6.5)===v?"on":""}" data-tn="${esc(n)}" data-tv="${v}">${l}</button>`).join("")}</div>`;
+  const timeRow=n=>`<div class="row"><span class="lbl">${esc(t.timeFor.replace("{n}",n))}</span>${[[20,t.tLong],[15,t.tNorm],[10,t.tShort]].map(([v,l])=>
+    `<button class="chip t ${(DUEL_TIMES.includes(c.times[n])?c.times[n]:15)===v?"on":""}" data-tn="${esc(n)}" data-tv="${v}">${l}</button>`).join("")}</div>`;
   return `<div class="duelp">
     <div class="row"><span class="lbl">${t.opp}</span>${others.map(p=>`<button class="chip ${p.name===opp?"on":""}" data-opp="${esc(p.name)}">${avOf(p)}${esc(p.name)}</button>`).join("")}</div>
     ${timeRow(player)}${timeRow(opp)}
@@ -1326,7 +1348,7 @@ function initDuel(){
   const c=duelCfg(), opp=duelOpp();
   if(!c.on || !opp || G.level.id==="practice") return;
   if(G.queue.length%2 && G.queue.length>1) G.queue.pop();       // lika många frågor var
-  G.duel={players:[player,opp], times:[c.times[player]||6.5, c.times[opp]||6.5], s:[0,0], c:[0,0], st:[0,0]};
+  G.duel={players:[player,opp], times:[c.times[player]||15, c.times[opp]||15], s:[0,0], c:[0,0], st:[0,0]};
   const hud=app.querySelector(".hud");
   hud.insertAdjacentHTML("afterend",'<div class="duelbar" id="duelbar"></div>');
   hud.querySelector("#score").parentElement.style.visibility="hidden";
@@ -1495,10 +1517,12 @@ function timeUp(){
     const bar=fill.parentElement;
     if(!G.locked){
       const BT=bonusTime(), secs=(Date.now()-G.flagStart)/1000, left=Math.max(0,BT-secs)/BT, bonus=speedBonus(secs);
-      if(secs>=BT && G.flagStart){ timeUp(); requestAnimationFrame(timeLoop); return; }
+      const inp=document.getElementById("inp"), typing=inp && inp.value.trim() && Date.now()-(G.lastKey||0)<1500;
+      if(secs>=BT && G.flagStart && (!typing || secs>=BT+5)){ timeUp(); requestAnimationFrame(timeLoop); return; }
       fill.style.width=(left*100)+"%";
-      bar.style.setProperty("--tc", bonus>=8?"#2ec27e" : bonus>=4?"#f2b705" : "#ef5350");
-      document.getElementById("tlabel").textContent = bonus>0 ? `⚡ +${bonus}` : T[lang].noBonus;
+      const rest=Math.max(0,Math.ceil(BT-secs));
+      bar.style.setProperty("--tc", bonus>=8?"#2ec27e" : bonus>=4?"#f2b705" : bonus>0?"#ff9f43" : rest<=3?"#ef5350":"#7b8cff");
+      document.getElementById("tlabel").textContent = bonus>0 ? `⚡ +${bonus}` : T[lang].secsLeft.replace("{s}",rest);
       bar.classList.remove("done");
     } else bar.classList.add("done");   // fryser när man svarat
   }
@@ -1633,9 +1657,12 @@ function showBoard(){
   const t=T[lang];
   const modes=[["type",t.typeMode],["map",t.mapMode],["name",t.nameMode],["capital",t.capitalMode]];
   // räkna förstaplatser i alla spelsätt
-  const firsts={};
-  for(const [m] of modes) for(const L of LEVELS){ const top=ranking(L,m)[0]; if(top) firsts[top.name]=(firsts[top.name]||0)+1; }
-  const champs=Object.entries(firsts).sort((a,b)=>b[1]-a[1]);
+  // medaljer: antal 1:a, 2:a och 3:e platser per spelare i alla nivåer och spelsätt
+  const med={};
+  for(const [m] of modes) for(const L of LEVELS) ranking(L,m).slice(0,3).forEach((x,k)=>{ med[x.name]=med[x.name]||[0,0,0]; med[x.name][k]++; });
+  const table=Object.entries(med).sort((a,b)=> b[1][0]-a[1][0] || b[1][1]-a[1][1] || b[1][2]-a[1][2]);
+  const top3=k=>Object.entries(med).filter(([,v])=>v[k]>0).sort((a,b)=>b[1][k]-a[1][k]).slice(0,3);
+  const MED=["🥇","🥈","🥉"];
   const rows=LEVELS.map(L=>{
     const rk=ranking(L);
     const [em]=CSTYLE[L.cont.id];
@@ -1646,7 +1673,14 @@ function showBoard(){
     ${themeButton()}
     <h1>${t.board}</h1>
     <p class="tag" style="margin-bottom:8px">${t.boardSub}</p>
-    <div class="champs">${champs.length? champs.map(([n,c],k)=>`<div class="champ"><span class="medal">${["🥇","🥈","🥉"][k]||"⭐"}</span>${avHtml(n)}<b>${esc(n)}</b><span style="color:var(--muted)">${c} ${c===1?t.first1:t.firsts}</span></div>`).join("") : `<span style="color:var(--muted)">${t.nobody}</span>`}</div>
+    ${table.length ? `
+    <div class="medtab">
+      <div class="mh"><span>${t.medalTable}</span><span>🥇</span><span>🥈</span><span>🥉</span></div>
+      ${table.map(([n,v],k)=>`<div class="mr ${n===player?"me":""}"><span><i>${k+1}.</i>${avHtml(n)}<b>${esc(n)}</b></span><span>${v[0]}</span><span>${v[1]}</span><span>${v[2]}</span></div>`).join("")}
+    </div>
+    <div class="most">${[0,1,2].map(k=>`<div class="mcol"><div class="mt">${t.mostOf.replace("{m}",MED[k])}</div>${
+      top3(k).length ? top3(k).map(([n,v],i)=>`<div class="mi ${n===player?"me":""}"><span class="pos">${i+1}.</span>${avHtml(n)}<b>${esc(n)}</b><span class="cnt">${v[k]} st</span></div>`).join("") : `<div class="mi" style="color:var(--muted)">–</div>`
+    }</div>`).join("")}</div>` : `<div class="champs"><span style="color:var(--muted)">${t.nobody}</span></div>`}
     <div class="lang" style="margin-top:12px">${modes.map(([m,lab])=>`<button data-bm="${m}" class="${mode===m?"on":""}">${lab}</button>`).join("")}</div>
     <table class="board"><tr><th>${t.level}</th><th>${t.ranking}</th></tr>${rows}</table>
     <div class="foot"><span>${t.escMenu}</span><button class="btn ghost" id="back">${t.back}</button></div>`;
@@ -1669,6 +1703,7 @@ document.addEventListener("click",e=>{
 
 // ---------- Tangentbord ----------
 document.addEventListener("keydown",e=>{
+  if(G && screen==="game" && e.target && e.target.id==="inp") G.lastKey=Date.now();
   if(e.key==="Enter" && screen==="game" && G && G.locked && G.advance){ e.preventDefault(); G.advance(); return; }
   if(e.key==="Escape" && screen!=="menu" && (player || screen==="editor")){ goBack(); return; }
   if(screen==="menu" && e.key.startsWith("Arrow")){
