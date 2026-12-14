@@ -509,7 +509,7 @@ tv:"Funafuti|Funafuti", vu:"Port Vila|Port Vila", ws:"Apia|Apia",
 
 // ---------- Texter ----------
 const T = {
-  sv:{title:"Geografen",guest:"Gäst",playGuest:"Spela som gäst",guestInfo:"Som gäst sparas inga rekord eller märken.",pwAsk:"Skriv ditt lösenord",pwLogin:"Logga in",pwWrong:"Fel lösenord – försök igen.",pwOn:"Skyddad med lösenord",pwTitle:"🔒 Lösenord (frivilligt)",pwNone:"Profilen har inget lösenord – vem som helst kan välja den.",pwHas:"Profilen är skyddad med lösenord.",pwNew:"Nytt lösenord",pwRep:"Upprepa lösenordet",pwChange:"Byt lösenord",pwRemove:"Ta bort lösenordet",pwShort:"Lösenordet måste ha minst 4 tecken.",pwMismatch:"Lösenorden är inte likadana.",pwRemoved:"Lösenordet tas bort när du sparar.",about:"Om spelet",cloud_off:"Sparas bara på den här enheten",cloud_ok:"Sparas online",cloud_sync:"Synkar…",cloud_err:"Kunde inte nå molnet – sparas lokalt så länge",
+  sv:{title:"Geografen",logout:"Logga ut",loggedInAs:"Inloggad som",guest:"Gäst",playGuest:"Spela som gäst",guestInfo:"Som gäst sparas inga rekord eller märken.",pwAsk:"Skriv ditt lösenord",pwLogin:"Logga in",pwWrong:"Fel lösenord – försök igen.",pwOn:"Skyddad med lösenord",pwTitle:"🔒 Lösenord (frivilligt)",pwNone:"Profilen har inget lösenord – vem som helst kan välja den.",pwHas:"Profilen är skyddad med lösenord.",pwNew:"Nytt lösenord",pwRep:"Upprepa lösenordet",pwChange:"Byt lösenord",pwRemove:"Ta bort lösenordet",pwShort:"Lösenordet måste ha minst 4 tecken.",pwMismatch:"Lösenorden är inte likadana.",pwRemoved:"Lösenordet tas bort när du sparar.",about:"Om spelet",cloud_off:"Sparas bara på den här enheten",cloud_ok:"Sparas online",cloud_sync:"Synkar…",cloud_err:"Kunde inte nå molnet – sparas lokalt så länge",
     cloudTitle:"Spara online",cloudSub:"Spelare, rekord och topplista delas mellan alla datorer och mobiler som är kopplade till samma fil.",
     cloudSteps:"<li>Skapa ett gratiskonto på <b>jsonbin.io</b>.</li><li>Välj <b>Bins → Create Bin</b>, skriv <code>{&quot;spel&quot;:&quot;geografen&quot;}</code> och spara. Kopiera <b>Bin ID</b>.</li><li>Gå till <b>API Keys → Access Keys</b> och skapa en nyckel där bara <b>Bins: Read</b> och <b>Bins: Update</b> är ikryssade. Kopiera den.</li><li>Klistra in båda här och tryck <b>Anslut</b>.</li>",
     connect:"Anslut",cloudFill:"Fyll i både Bin ID och Access Key.",cloudFail:"Det gick inte att ansluta. Kontrollera Bin ID och att nyckeln får läsa och uppdatera.",
@@ -520,7 +520,7 @@ const T = {
       reveal:"Svaret var ",done:"Klart!",noHelp:"utan hjälp",playAgain:"Spela igen",menu:"Meny",
       newRecord:"Nytt rekord! 🎉",keys:"Snabba svar ger extra poäng ⚡ · Piltangenter + Enter",escMenu:"Esc = meny",
       loadErr:"Flaggan kunde inte laddas – kolla internetanslutningen."},
-  en:{title:"The Geographer",guest:"Guest",playGuest:"Play as guest",guestInfo:"As a guest no records or badges are saved.",pwAsk:"Type your password",pwLogin:"Log in",pwWrong:"Wrong password – try again.",pwOn:"Password protected",pwTitle:"🔒 Password (optional)",pwNone:"The profile has no password – anyone can choose it.",pwHas:"The profile is password protected.",pwNew:"New password",pwRep:"Repeat the password",pwChange:"Change password",pwRemove:"Remove the password",pwShort:"The password must be at least 4 characters.",pwMismatch:"The passwords do not match.",pwRemoved:"The password is removed when you save.",about:"About",cloud_off:"Saved on this device only",cloud_ok:"Saved online",cloud_sync:"Syncing…",cloud_err:"Could not reach the cloud – saving locally for now",
+  en:{title:"The Geographer",logout:"Log out",loggedInAs:"Logged in as",guest:"Guest",playGuest:"Play as guest",guestInfo:"As a guest no records or badges are saved.",pwAsk:"Type your password",pwLogin:"Log in",pwWrong:"Wrong password – try again.",pwOn:"Password protected",pwTitle:"🔒 Password (optional)",pwNone:"The profile has no password – anyone can choose it.",pwHas:"The profile is password protected.",pwNew:"New password",pwRep:"Repeat the password",pwChange:"Change password",pwRemove:"Remove the password",pwShort:"The password must be at least 4 characters.",pwMismatch:"The passwords do not match.",pwRemoved:"The password is removed when you save.",about:"About",cloud_off:"Saved on this device only",cloud_ok:"Saved online",cloud_sync:"Syncing…",cloud_err:"Could not reach the cloud – saving locally for now",
     cloudTitle:"Save online",cloudSub:"Players, records and the leaderboard are shared between all computers and phones connected to the same file.",
     cloudSteps:"<li>Create a free account at <b>jsonbin.io</b>.</li><li>Choose <b>Bins → Create Bin</b>, type <code>{&quot;spel&quot;:&quot;geografen&quot;}</code> and save. Copy the <b>Bin ID</b>.</li><li>Go to <b>API Keys → Access Keys</b> and create a key with only <b>Bins: Read</b> and <b>Bins: Update</b> ticked. Copy it.</li><li>Paste both here and press <b>Connect</b>.</li>",
     connect:"Connect",cloudFill:"Fill in both Bin ID and Access Key.",cloudFail:"Could not connect. Check the Bin ID and that the key may read and update.",
@@ -913,6 +913,7 @@ function showMenu(){
       }).join("")}
     </div>
     <div class="foot"><span>${t.keys}</span><button class="btn ghost cloudbtn" type="button" style="font-size:14px;padding:6px 12px">☁️ <span class="cloudst"></span></button></div>
+    <p style="margin:12px 0 0"><button class="btn ghost logoutbtn" type="button" style="font-size:15px;padding:8px 16px">🚪 ${t.logout} (${esc(player)})</button></p>
     ${copyLine()}`;
   app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{ lang=b.dataset.l; save("lang",lang); showMenu(); });
   document.getElementById("pchip").onclick=showPlayers;
@@ -1340,6 +1341,7 @@ function showPlayers(){
     <h1 class="logo">${seasonBadge()}<span class="ltxt">${t.title}</span> <canvas class="globe"></canvas></h1>
     <h1 style="font-size:30px;margin-top:14px">${t.who}</h1>
     <p class="tag" style="margin-bottom:0">${t.whoSub}</p>
+    ${player ? `<p style="margin:10px 0 0">${t.loggedInAs} <b>${esc(player)}</b> <button class="btn ghost logoutbtn" type="button" style="font-size:14px;padding:6px 12px;margin-left:6px">🚪 ${t.logout}</button></p>` : ""}
     <p style="margin:10px 0 0"><button class="btn ghost cloudbtn" type="button" style="font-size:14px;padding:6px 12px">☁️ <span class="cloudst"></span></button></p>
     ${copyLine()}
     <div class="players">
@@ -2025,6 +2027,14 @@ function showCloud(){
     };
   }
 }
+
+// ---------- Logga ut ----------
+function logout(){
+  player=null; guestMode=false; UNLOCKED.clear();
+  save("player",""); save("auth","");
+  showPlayers();
+}
+document.addEventListener("click",e=>{ if(e.target.closest(".logoutbtn")) logout(); });
 
 // ---------- Om spelet ----------
 function copyLine(){ return `<div class="copy">© 2026 Love Schelin · ${T[lang].title}<button class="aboutbtn" type="button">ℹ️ ${T[lang].about}</button></div>`; }
