@@ -181,80 +181,6 @@
   .fact .nxt:hover{color:var(--accent)}
   button,a,input,label{touch-action:manipulation}
   html{-webkit-text-size-adjust:100%}
-  /* ---------- mobil och smala skärmar ---------- */
-  @media (max-width:640px){
-    body{padding:8px}
-    .card{padding:70px 14px 18px;border-radius:20px}
-    .card.wide{padding-top:70px}
-    #deco{display:none}
-    .logo{font-size:38px}
-    .logo .globe{width:44px;height:44px;vertical-align:-4px}
-    .sbadge{font-size:28px;margin-right:8px}
-    .tag{font-size:15px;margin:4px 0 14px}
-    h1{font-size:32px}
-    .pchip{top:12px;left:10px;padding:4px 10px 4px 4px;font-size:15px;max-width:150px}
-    .pchip .pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80px;display:inline-block}
-    .topbtn .lbl{display:none}
-    .topbtn{top:12px;width:44px;padding:0;font-size:20px}
-    #boardBtn{right:62px} #collBtn{right:112px}
-    .theme{top:12px;right:10px}
-    .backbtn{top:12px;left:10px}
-    .lang{flex-wrap:wrap;justify-content:center}
-    .lang button{padding:8px 12px;font-size:15px}
-    .tiles{grid-template-columns:1fr 1fr;gap:8px}
-    .tile{padding:10px 6px}
-    .tile .em{font-size:26px}
-    .grid{grid-template-columns:1fr 1fr;gap:8px}
-    .grid .cont{grid-column:1/-1;padding:6px 0 0;font-size:17px}
-    .grid .cont .cbub{width:32px;height:32px;font-size:18px}
-    .grid .world{border-top:0;margin-top:0;padding-top:0}
-    .grid .cont.world{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
-    .level{padding:8px 10px;font-size:16px}
-    .level .meta{font-size:11.5px}
-    .crown{font-size:11px;right:6px}
-    .hud{font-size:14px;margin-bottom:12px}
-    .flagbox{height:170px;margin-bottom:10px}
-    .flagbox img{height:160px}
-    .cname{font-size:24px}
-    .hint{font-size:24px;min-height:34px}
-    .msg{font-size:16px}
-    input[type=text]{font-size:18px;padding:12px}
-    .btn{font-size:17px;padding:12px 16px}
-    form{gap:8px}
-    .foot{flex-wrap:wrap;gap:8px}
-    .target{font-size:22px;min-height:48px}
-    .target img{height:44px}
-    .namerow img{height:42px}
-    .fact{font-size:13px}
-    .twin img{height:52px}
-    .duelbar{flex-wrap:wrap;gap:6px}
-    .duelbar .pl{font-size:14px}
-    .turn{font-size:18px}
-    .duelp .lbl{min-width:100%}
-    .most{grid-template-columns:1fr}
-    .medtab .mh,.medtab .mr{grid-template-columns:1fr 44px 44px 44px;padding:6px 8px}
-    table.board{font-size:13px}
-    table.board td{padding:6px}
-    .bigpct{font-size:56px}
-    .stats{gap:8px}
-    .stat div:first-child{font-size:22px}
-    .players{grid-template-columns:repeat(2,1fr)}
-    .addrow{flex-direction:column}
-    .collhead{margin-top:10px}
-    .vs{gap:16px}
-  }
-  /* pekskärm: dölj tips om tangentbordet */
-  @media (hover:none){ .foot > span:first-child{visibility:hidden} }
-  .copy{margin-top:16px;font-size:13px;color:var(--muted)}
-  .copy button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;padding:0 0 0 6px}
-  .about{text-align:left;max-width:520px;margin:0 auto;line-height:1.6}
-  .about h3{margin:18px 0 4px;font-size:17px}
-  .about p,.about li{font-size:15px;margin:4px 0}
-  .about ul{padding-left:20px;margin:4px 0}
-  .made{font-size:20px;font-weight:600;margin:6px 0 2px}
-  .pwbox{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0 16px;text-align:left;background:var(--field)}
-  .pwbox p{margin:4px 0;font-size:14px}
-  .pwbox input{font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none}
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
   .sub{color:var(--muted);margin:0 0 26px;font-size:17px}
   .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:22px;background:var(--field)}
@@ -378,6 +304,80 @@
   .stat div:last-child{color:var(--muted);font-size:14px}
   .record{font-size:22px;color:var(--good);font-weight:700;min-height:30px}
   .hidden{display:none}
+  /* ---------- mobil och smala skärmar ---------- */
+  @media (max-width:640px){
+    body{padding:8px}
+    .card{padding:70px 14px 18px;border-radius:20px}
+    .card.wide{padding-top:70px}
+    #deco{display:none}
+    .logo{font-size:38px}
+    .logo .globe{width:44px;height:44px;vertical-align:-4px}
+    .sbadge{font-size:28px;margin-right:8px}
+    .tag{font-size:15px;margin:4px 0 14px}
+    h1{font-size:32px}
+    .pchip{top:12px;left:10px;padding:4px 10px 4px 4px;font-size:15px;max-width:150px}
+    .pchip .pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80px;display:inline-block}
+    .topbtn .lbl{display:none}
+    .topbtn{top:12px;width:44px;padding:0;font-size:20px}
+    #boardBtn{right:62px} #collBtn{right:112px}
+    .theme{top:12px;right:10px}
+    .backbtn{top:12px;left:10px}
+    .lang{flex-wrap:wrap;justify-content:center}
+    .lang button{padding:8px 12px;font-size:15px}
+    .tiles{grid-template-columns:1fr 1fr;gap:8px}
+    .tile{padding:10px 6px}
+    .tile .em{font-size:26px}
+    .grid{grid-template-columns:1fr 1fr;gap:8px}
+    .grid .cont{grid-column:1/-1;padding:6px 0 0;font-size:17px}
+    .grid .cont .cbub{width:32px;height:32px;font-size:18px}
+    .grid .world{border-top:0;margin-top:0;padding-top:0}
+    .grid .cont.world{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+    .level{padding:8px 10px;font-size:16px}
+    .level .meta{font-size:11.5px}
+    .crown{font-size:11px;right:6px}
+    .hud{font-size:14px;margin-bottom:12px}
+    .flagbox{height:170px;margin-bottom:10px}
+    .flagbox img{height:160px}
+    .cname{font-size:24px}
+    .hint{font-size:24px;min-height:34px}
+    .msg{font-size:16px}
+    input[type=text]{font-size:18px;padding:12px}
+    .btn{font-size:17px;padding:12px 16px}
+    form{gap:8px}
+    .foot{flex-wrap:wrap;gap:8px}
+    .target{font-size:22px;min-height:48px}
+    .target img{height:44px}
+    .namerow img{height:42px}
+    .fact{font-size:13px}
+    .twin img{height:52px}
+    .duelbar{flex-wrap:wrap;gap:6px}
+    .duelbar .pl{font-size:14px}
+    .turn{font-size:18px}
+    .duelp .lbl{min-width:100%}
+    .most{grid-template-columns:1fr}
+    .medtab .mh,.medtab .mr{grid-template-columns:1fr 44px 44px 44px;padding:6px 8px}
+    table.board{font-size:13px}
+    table.board td{padding:6px}
+    .bigpct{font-size:56px}
+    .stats{gap:8px}
+    .stat div:first-child{font-size:22px}
+    .players{grid-template-columns:repeat(2,1fr)}
+    .addrow{flex-direction:column}
+    .collhead{margin-top:10px}
+    .vs{gap:16px}
+  }
+  /* pekskärm: dölj tips om tangentbordet */
+  @media (hover:none){ .foot > span:first-child{visibility:hidden} }
+  .copy{margin-top:16px;font-size:13px;color:var(--muted)}
+  .copy button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;padding:0 0 0 6px}
+  .about{text-align:left;max-width:520px;margin:0 auto;line-height:1.6}
+  .about h3{margin:18px 0 4px;font-size:17px}
+  .about p,.about li{font-size:15px;margin:4px 0}
+  .about ul{padding-left:20px;margin:4px 0}
+  .made{font-size:20px;font-weight:600;margin:6px 0 2px}
+  .pwbox{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0 16px;text-align:left;background:var(--field)}
+  .pwbox p{margin:4px 0;font-size:14px}
+  .pwbox input{font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none}
 </style>
 </head>
 <body>
