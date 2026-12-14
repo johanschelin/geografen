@@ -509,7 +509,7 @@ tv:"Funafuti|Funafuti", vu:"Port Vila|Port Vila", ws:"Apia|Apia",
 
 // ---------- Texter ----------
 const T = {
-  sv:{title:"Geografen",logout:"Logga ut",loggedInAs:"Inloggad som",guest:"Gäst",playGuest:"Spela som gäst",guestInfo:"Som gäst sparas inga rekord eller märken.",pwAsk:"Skriv ditt lösenord",pwLogin:"Logga in",pwWrong:"Fel lösenord – försök igen.",pwOn:"Skyddad med lösenord",pwTitle:"🔒 Lösenord (frivilligt)",pwNone:"Profilen har inget lösenord – vem som helst kan välja den.",pwHas:"Profilen är skyddad med lösenord.",pwNew:"Nytt lösenord",pwRep:"Upprepa lösenordet",pwChange:"Byt lösenord",pwRemove:"Ta bort lösenordet",pwShort:"Lösenordet måste ha minst 4 tecken.",pwMismatch:"Lösenorden är inte likadana.",pwRemoved:"Lösenordet tas bort när du sparar.",about:"Om spelet",cloud_off:"Sparas bara på den här enheten",cloud_ok:"Sparas online",cloud_sync:"Synkar…",cloud_err:"Kunde inte nå molnet – sparas lokalt så länge",
+  sv:{title:"Geografen",ownOnly:"✏️ Du kan bara ändra eller ta bort din egen profil – logga in på den först.",logout:"Logga ut",loggedInAs:"Inloggad som",guest:"Gäst",playGuest:"Spela som gäst",guestInfo:"Som gäst sparas inga rekord eller märken.",pwAsk:"Skriv ditt lösenord",pwLogin:"Logga in",pwWrong:"Fel lösenord – försök igen.",pwOn:"Skyddad med lösenord",pwTitle:"🔒 Lösenord (frivilligt)",pwNone:"Profilen har inget lösenord – vem som helst kan välja den.",pwHas:"Profilen är skyddad med lösenord.",pwNew:"Nytt lösenord",pwRep:"Upprepa lösenordet",pwChange:"Byt lösenord",pwRemove:"Ta bort lösenordet",pwShort:"Lösenordet måste ha minst 4 tecken.",pwMismatch:"Lösenorden är inte likadana.",pwRemoved:"Lösenordet tas bort när du sparar.",about:"Om spelet",cloud_off:"Sparas bara på den här enheten",cloud_ok:"Sparas online",cloud_sync:"Synkar…",cloud_err:"Kunde inte nå molnet – sparas lokalt så länge",
     cloudTitle:"Spara online",cloudSub:"Spelare, rekord och topplista delas mellan alla datorer och mobiler som är kopplade till samma fil.",
     cloudSteps:"<li>Skapa ett gratiskonto på <b>jsonbin.io</b>.</li><li>Välj <b>Bins → Create Bin</b>, skriv <code>{&quot;spel&quot;:&quot;geografen&quot;}</code> och spara. Kopiera <b>Bin ID</b>.</li><li>Gå till <b>API Keys → Access Keys</b> och skapa en nyckel där bara <b>Bins: Read</b> och <b>Bins: Update</b> är ikryssade. Kopiera den.</li><li>Klistra in båda här och tryck <b>Anslut</b>.</li>",
     connect:"Anslut",cloudFill:"Fyll i både Bin ID och Access Key.",cloudFail:"Det gick inte att ansluta. Kontrollera Bin ID och att nyckeln får läsa och uppdatera.",
@@ -520,7 +520,7 @@ const T = {
       reveal:"Svaret var ",done:"Klart!",noHelp:"utan hjälp",playAgain:"Spela igen",menu:"Meny",
       newRecord:"Nytt rekord! 🎉",keys:"Snabba svar ger extra poäng ⚡ · Piltangenter + Enter",escMenu:"Esc = meny",
       loadErr:"Flaggan kunde inte laddas – kolla internetanslutningen."},
-  en:{title:"The Geographer",logout:"Log out",loggedInAs:"Logged in as",guest:"Guest",playGuest:"Play as guest",guestInfo:"As a guest no records or badges are saved.",pwAsk:"Type your password",pwLogin:"Log in",pwWrong:"Wrong password – try again.",pwOn:"Password protected",pwTitle:"🔒 Password (optional)",pwNone:"The profile has no password – anyone can choose it.",pwHas:"The profile is password protected.",pwNew:"New password",pwRep:"Repeat the password",pwChange:"Change password",pwRemove:"Remove the password",pwShort:"The password must be at least 4 characters.",pwMismatch:"The passwords do not match.",pwRemoved:"The password is removed when you save.",about:"About",cloud_off:"Saved on this device only",cloud_ok:"Saved online",cloud_sync:"Syncing…",cloud_err:"Could not reach the cloud – saving locally for now",
+  en:{title:"The Geographer",ownOnly:"✏️ You can only edit or delete your own profile – log in to it first.",logout:"Log out",loggedInAs:"Logged in as",guest:"Guest",playGuest:"Play as guest",guestInfo:"As a guest no records or badges are saved.",pwAsk:"Type your password",pwLogin:"Log in",pwWrong:"Wrong password – try again.",pwOn:"Password protected",pwTitle:"🔒 Password (optional)",pwNone:"The profile has no password – anyone can choose it.",pwHas:"The profile is password protected.",pwNew:"New password",pwRep:"Repeat the password",pwChange:"Change password",pwRemove:"Remove the password",pwShort:"The password must be at least 4 characters.",pwMismatch:"The passwords do not match.",pwRemoved:"The password is removed when you save.",about:"About",cloud_off:"Saved on this device only",cloud_ok:"Saved online",cloud_sync:"Syncing…",cloud_err:"Could not reach the cloud – saving locally for now",
     cloudTitle:"Save online",cloudSub:"Players, records and the leaderboard are shared between all computers and phones connected to the same file.",
     cloudSteps:"<li>Create a free account at <b>jsonbin.io</b>.</li><li>Choose <b>Bins → Create Bin</b>, type <code>{&quot;spel&quot;:&quot;geografen&quot;}</code> and save. Copy the <b>Bin ID</b>.</li><li>Go to <b>API Keys → Access Keys</b> and create a key with only <b>Bins: Read</b> and <b>Bins: Update</b> ticked. Copy it.</li><li>Paste both here and press <b>Connect</b>.</li>",
     connect:"Connect",cloudFill:"Fill in both Bin ID and Access Key.",cloudFail:"Could not connect. Check the Bin ID and that the key may read and update.",
@@ -1346,8 +1346,8 @@ function showPlayers(){
     ${copyLine()}
     <div class="players">
       ${ps.map(p=>`<div class="pcard ${p.name===player?"on":""}" style="--pc:${p.col}" tabindex="0" data-p="${esc(p.name)}">
-        <button class="edit" data-edit="${esc(p.name)}" title="${t.editTip}">✏️</button>
-        <button class="del" data-del="${esc(p.name)}" title="${t.sureDel}">✕</button>
+        ${p.name===player && !guestMode ? `<button class="edit" data-edit="${esc(p.name)}" title="${t.editTip}">✏️</button>
+        <button class="del" data-del="${esc(p.name)}" title="${t.sureDel}">✕</button>` : ""}
         ${avHtml(p.name,true)}<span>${esc(p.name)}${p.pw?' <small title="'+t.pwOn+'">🔒</small>':""}</span></div>`).join("")}
     </div>
     <form class="addrow" id="addf" autocomplete="off">
@@ -1355,6 +1355,7 @@ function showPlayers(){
       <button class="btn" type="submit">${t.add}</button>
     </form>
     <div class="err" id="perr"></div>
+    <p style="color:var(--muted);font-size:13px;margin:8px 0 0">${t.ownOnly}</p>
     <p style="margin:14px 0 0"><button class="btn ghost" type="button" id="guest">👤 ${t.playGuest}</button></p>
     <p style="color:var(--muted);font-size:13px;margin:4px 0 0">${t.guestInfo}</p>`;
   wireTheme();
@@ -1364,12 +1365,12 @@ function showPlayers(){
     el.onclick=e=>{ if(!e.target.closest(".del,.edit")) pick(); };
     el.onkeydown=e=>{ if(e.key==="Enter") pick(); };
   });
-  app.querySelectorAll("[data-edit]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); withPassword(b.dataset.edit, ()=>showEditor(b.dataset.edit)); });
+  app.querySelectorAll("[data-edit]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); if(b.dataset.edit===player && !guestMode && isUnlocked(player)) showEditor(b.dataset.edit); });
   app.querySelectorAll("[data-del]").forEach(b=>b.onclick=e=>{
     e.stopPropagation();
     if(!b.classList.contains("sure")){ b.classList.add("sure"); b.textContent=t.sureDel; return; }
     const name=b.dataset.del;
-    if(!isUnlocked(name)) return withPassword(name, ()=>b.click());
+    if(name!==player || guestMode || !isUnlocked(name)) return;      // bara sin egen, inloggade profil
     setPlayers(getPlayers().filter(p=>p.name!==name)); markDeleted(name);
     try{ Object.keys(localStorage).filter(k=>k.startsWith("flaggspelet:rec3:"+name+":")||k==="flaggspelet:prog:"+name).forEach(k=>localStorage.removeItem(k)); }catch(err){}
     if(player===name){ player=null; save("player",""); }
