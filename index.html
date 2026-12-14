@@ -981,7 +981,7 @@ function next(delay=1100){
 }
 function finish(){
   if(G.duel) return finishDuel();
-  stopTimer(); screen="done"; app.classList.remove("wide");
+  stopTimer(); screen="done"; app.classList.remove("wide"); setTimeout(()=>Cloud.sync(true),1200);   // spara resultatet online direkt
   const time=Date.now()-G.start, t=T[lang], id=G.level.id, prac=id==="practice";
   const prevTop=prac?null:ranking(G.level)[0];
   const old=prac?null:getRecord(id);
@@ -1456,7 +1456,7 @@ function duelUpdate(){
 // håll poängen i duellraden uppdaterad
 setInterval(()=>{ if(G && G.duel && screen==="game"){ const el=document.getElementById("ds"+(G.idx%2)); if(el && +el.textContent!==G.score) el.textContent=G.score; } },150);
 function finishDuel(){
-  stopTimer(); screen="done"; app.classList.remove("wide");
+  stopTimer(); screen="done"; app.classList.remove("wide"); setTimeout(()=>Cloud.sync(true),1200);   // spara resultatet online direkt
   const d=G.duel, t=T[lang], k=(G.idx-1)%2;
   d.s[k]=G.score; d.c[k]=G.clean;
   const w = d.s[0]===d.s[1] ? -1 : (d.s[0]>d.s[1]?0:1);
@@ -1788,16 +1788,19 @@ function setFacts(on){
   if(!on){ const f=document.getElementById("fact"); if(f && screen==="game") f.innerHTML=""; }
 }
 document.addEventListener("click",e=>{
-  if(e.target.closest(".cloudbtn")){ showCloud(); return; }
+  if(e.target.closest(".cloudbtn")){ if(HAS_BUILTIN){ Cloud.sync(true); } else showCloud(); return; }
   const fb=e.target.closest(".factbtn"); if(fb){ setFacts(!factsOn); const i=document.getElementById("inp"); if(i && !i.readOnly) i.focus(); return; }
   const fm=e.target.closest("[data-facts]"); if(fm) setFacts(fm.dataset.facts==="on");
 });
 
 // ---------- Spara online: en JSON-fil hos JSONBin delas av alla enheter ----------
+// Inbyggd koppling: alla som spelar på sidan sparar automatiskt i samma fil – ingen behöver ställa in något
+const BUILTIN_CLOUD={bin:"6b200e3d9ae09061bbae9fad", key:"$2a$10$MPJuRsWomQIkzWJyJDqB5ev5iG1flh7WEGV/CkF/Rt2qkrNB.czsK"};
+const HAS_BUILTIN=!!BUILTIN_CLOUD.bin && !BUILTIN_CLOUD.bin.startsWith("/*");
 const Cloud=(()=>{
   const API="https://api.jsonbin.io/v3/b/";
   let timer=null, busy=false, again=false, lastPull=0, status="off";
-  const cfg=()=>{ try{ return JSON.parse(localStorage.getItem("flaggspelet:cloud"))||null; }catch(e){ return null; } };
+  const cfg=()=>{ try{ const c=JSON.parse(localStorage.getItem("flaggspelet:cloud")); if(c) return c; }catch(e){} return HAS_BUILTIN ? BUILTIN_CLOUD : null; };
   const setStatus=st=>{ status=st; document.querySelectorAll(".cloudst").forEach(el=>{ el.textContent=T[lang]["cloud_"+st]||""; el.dataset.st=st; }); };
   // det som finns sparat på den här enheten, i samma form som filen online
   function local(){
@@ -1871,9 +1874,9 @@ const Cloud=(()=>{
     cfg, merge, sync, status:()=>status,
     connect(bin,key){ localStorage.setItem("flaggspelet:cloud",JSON.stringify({bin:bin.trim(),key:key.trim()})); return sync(true); },
     disconnect(){ localStorage.removeItem("flaggspelet:cloud"); setStatus("off"); },
-    dirty(){ if(!cfg()) return; clearTimeout(timer); timer=setTimeout(()=>sync(true),1500); },
+    dirty(){ if(!cfg()) return; clearTimeout(timer); timer=setTimeout(()=>sync(true), screen==="game"?8000:1500); },
     // hämta andras nya resultat då och då (t.ex. när menyn eller topplistan visas)
-    async refresh(after){ if(!cfg() || Date.now()-lastPull<15000) { setStatus(cfg()?status==="off"?"ok":status:"off"); return; } const before=JSON.stringify(local()); const ok=await sync(false); if(ok && after && JSON.stringify(local())!==before) after(); },
+    async refresh(after){ if(!cfg() || Date.now()-lastPull<45000) { setStatus(cfg()?status==="off"?"ok":status:"off"); return; } const before=JSON.stringify(local()); const ok=await sync(false); if(ok && after && JSON.stringify(local())!==before) after(); },
     link(){ const c=cfg(); return c ? location.origin+location.pathname+"#moln="+btoa(c.bin+":"+c.key) : ""; }
   };
 })();
